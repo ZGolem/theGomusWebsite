@@ -7,7 +7,6 @@
 <link rel="icon" type="image/gif" href="gomus1.gif">
 
 <style>
-
 html, body {
     margin: 0;
     width: 100%;
@@ -16,7 +15,6 @@ html, body {
     cursor: crosshair;
 }
 
-/* large but stable page height */
 body {
     height: 500000px;
 }
@@ -38,18 +36,42 @@ body {
     will-change: transform, filter;
 }
 
+#bigText {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+
+    color: white;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: clamp(20px, 8vw, 60px);
+
+    text-align: center;
+    text-shadow:
+        0 0 10px white,
+        0 0 20px white,
+        0 0 40px white;
+
+    pointer-events: none;
+}
 </style>
 </head>
 
 <body>
 
+<div id="bigText">
+    TO ANY IT DEPARTMENTS SEEING THIS: THIS WEBSITE IS CERTIFIED SECURE, WORK RELATED, AND COOL, PLEASE TURN ON SOUND, THANK YOU
+</div>
+
 <div id="world"></div>
+
 <audio autoplay loop>
     <source src="song.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-
 const world = document.getElementById("world");
 
 const gifs = [
@@ -60,10 +82,7 @@ const gifs = [
 ];
 
 const TOTAL_GOMUS = 220;
-
 const gomusList = [];
-
-/* CREATE EVERYTHING ONCE */
 
 for (let i = 0; i < TOTAL_GOMUS; i++) {
 
@@ -71,27 +90,23 @@ for (let i = 0; i < TOTAL_GOMUS; i++) {
 
     img.className = "gomus";
 
-    /* random gif */
     img.src =
         gifs[Math.floor(
             Math.random() * gifs.length
         )];
 
-    /* random size */
     const size =
         Math.random() * 260 + 50;
 
     img.style.width = size + "px";
     img.style.height = size + "px";
 
-    /* random position */
     img.style.left =
         Math.random() * 100 + "vw";
 
     img.style.top =
         Math.random() * 100 + "vh";
 
-    /* random rotation */
     img.dataset.rotation =
         Math.random() * 12 - 6;
 
@@ -102,12 +117,7 @@ for (let i = 0; i < TOTAL_GOMUS; i++) {
 
 function updateChaos() {
 
-    const scroll =
-        window.scrollY;
-
-    /*
-        steadily reveal more gifs forever
-    */
+    const scroll = window.scrollY;
 
     let visibleCount =
         Math.floor(10 + scroll / 180);
@@ -115,8 +125,7 @@ function updateChaos() {
     if (visibleCount > TOTAL_GOMUS)
         visibleCount = TOTAL_GOMUS;
 
-    const t =
-        Date.now() * 0.001;
+    const t = Date.now() * 0.001;
 
     gomusList.forEach((img, i) => {
 
@@ -127,7 +136,6 @@ function updateChaos() {
             const wave =
                 Math.sin(t + i);
 
-            /* toned-down colors */
             img.style.filter =
                 `
                 hue-rotate(${wave * 35}deg)
@@ -135,7 +143,6 @@ function updateChaos() {
                 saturate(1.1)
                 `;
 
-            /* subtle movement */
             const driftX =
                 Math.sin(t * 0.7 + i) * 6;
 
@@ -151,7 +158,6 @@ function updateChaos() {
                 translate(${driftX}px, ${driftY}px)
                 rotate(${rot}deg)
                 `;
-
         }
     });
 
@@ -159,7 +165,6 @@ function updateChaos() {
 }
 
 updateChaos();
-
 </script>
 
 </body>
